@@ -13,7 +13,12 @@ export default function ProfileSwitcher({ profiles, activeProfileId, onSwitch, o
         <UserRound size={16} aria-hidden="true" />
         <span>{activeProfile.name}</span>
       </span>
-      <select value={activeProfileId} onChange={(event) => onSwitch(event.target.value)} aria-label="切换本地用户">
+      <select
+        name="activeProfileId"
+        value={activeProfileId}
+        onChange={(event) => onSwitch(event.target.value)}
+        aria-label="切换本地用户"
+      >
         {profiles.map((profile) => (
           <option key={profile.id} value={profile.id}>
             {profile.name}

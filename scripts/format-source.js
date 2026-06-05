@@ -1,8 +1,8 @@
 ﻿import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 
-const formattedExtensions = new Set([".css", ".html", ".ts", ".tsx", ".json", ".md", ".svg"]);
-const ignoredDirectories = new Set([".git", ".next", ".vercel", "dist", "node_modules", "out"]);
+const formattedExtensions = new Set([".css", ".html", ".js", ".jsx", ".ts", ".tsx", ".json", ".md", ".svg"]);
+const ignoredDirectories = new Set([".git", ".next", ".vercel", "dist", "node_modules", "out", "output"]);
 const ignoredFiles = new Set(["package-lock.json"]);
 
 function* walk(directory) {
