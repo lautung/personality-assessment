@@ -75,6 +75,7 @@ export default function IntroView({
             </span>
             <input
               id="profile-name"
+              name="profileName"
               value={profileName}
               onChange={(event) => {
                 setProfileName(event.target.value);
