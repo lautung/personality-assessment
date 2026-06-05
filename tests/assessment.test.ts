@@ -45,6 +45,20 @@ describe("assessment question selection", () => {
     }
   });
 
+  it("builds a balanced random MBTI question set", () => {
+    const questionIds = createQuestionSetIds("mbti", createDeterministicRandom([0.12, 0.32, 0.52, 0.72, 0.92]));
+    const assessment = buildAssessmentSession("mbti", questionIds);
+
+    assert.equal(questionIds.length, 16);
+    assert.equal(new Set(questionIds).size, 16);
+
+    for (const traitKey of assessment.traitOrder) {
+      const traitQuestions = assessment.questions.filter((question) => question.trait === traitKey);
+      assert.equal(traitQuestions.length, 4);
+      assert.equal(traitQuestions.filter((question) => question.reverse).length, 2);
+    }
+  });
+
   it("falls back to the default question set when session ids are incomplete", () => {
     const questionIds = buildAssessmentSession("disc", ["disc-q1", "disc-q2"]).questionIds;
 

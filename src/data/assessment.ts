@@ -10,6 +10,7 @@ export const answerOptions = [
 
 const fiveDimTraitOrder = ["openness", "discipline", "social", "empathy", "resilience"];
 const discTraitOrder = ["dominance", "influence", "steadiness", "conscientiousness"];
+const mbtiTraitOrder = ["energy", "information", "decision", "lifestyle"];
 
 const fiveDimTraits = {
   openness: {
@@ -98,6 +99,45 @@ const discTraits = {
   },
 };
 
+const mbtiTraits = {
+  energy: {
+    name: "精力取向（E-I）",
+    short: "E-I",
+    description: "你更倾向从外部互动获取能量，还是从独处与内在思考中恢复。",
+    insight: "这一维度关注你在社交互动与独立空间中的能量变化。",
+    high: "你更偏向 E（外向），通常在互动和表达中更容易获得能量。",
+    low: "你更偏向 I（内向），通常在独处和深度思考中恢复更快。",
+    colorVar: "--trait-social",
+  },
+  information: {
+    name: "信息偏好（S-N）",
+    short: "S-N",
+    description: "你更偏向关注事实细节与现实经验，还是模式、可能性与抽象联系。",
+    insight: "这一维度关注你处理信息时，更偏具体经验还是抽象联想。",
+    high: "你更偏向 N（直觉），通常会优先关注趋势、可能性和长期图景。",
+    low: "你更偏向 S（实感），通常会优先关注事实、细节和可验证经验。",
+    colorVar: "--trait-openness",
+  },
+  decision: {
+    name: "决策方式（T-F）",
+    short: "T-F",
+    description: "你在决策时更偏逻辑一致与原则判断，还是关系影响与价值感受。",
+    insight: "这一维度关注你在权衡方案时，更强调逻辑标准还是人际影响。",
+    high: "你更偏向 F（情感），通常会更多考虑关系、价值与他人感受。",
+    low: "你更偏向 T（思考），通常会更多依据逻辑、规则和一致性判断。",
+    colorVar: "--trait-empathy",
+  },
+  lifestyle: {
+    name: "生活方式（J-P）",
+    short: "J-P",
+    description: "你更偏向计划、结构与确定性，还是弹性、探索与临场调整。",
+    insight: "这一维度关注你在安排任务与应对变化时的节奏偏好。",
+    high: "你更偏向 P（知觉），通常更灵活，愿意保留开放选项。",
+    low: "你更偏向 J（判断），通常更重计划、秩序和完成闭环。",
+    colorVar: "--trait-discipline",
+  },
+};
+
 const fiveDimDefaultQuestions = [
   { id: "q1", text: "我愿意尝试不熟悉的方法，即使它一开始不够确定。", trait: "openness", reverse: false },
   { id: "q2", text: "相比探索新选择，我更倾向于沿用已经验证过的做法。", trait: "openness", reverse: true },
@@ -180,6 +220,44 @@ const discExtraQuestions = [
   { id: "disc-q30", text: "只要整体方向没跑偏，细节上的不严密通常不会让我停下来。", trait: "conscientiousness", reverse: true },
   { id: "disc-q31", text: "我更习惯在行动前先核对关键数据和定义。", trait: "conscientiousness", reverse: false },
   { id: "disc-q32", text: "赶时间时，我通常愿意先上线或先推进，再回头补检查。", trait: "conscientiousness", reverse: true },
+];
+
+const mbtiDefaultQuestions = [
+  { id: "mbti-q1", text: "和多人交流后，我通常会更有精神。", trait: "energy", reverse: false },
+  { id: "mbti-q2", text: "连续社交一段时间后，我需要独处才能恢复。", trait: "energy", reverse: true },
+  { id: "mbti-q3", text: "在新团队里，我通常愿意先主动打开话题。", trait: "energy", reverse: false },
+  { id: "mbti-q4", text: "比起当场表达，我更习惯先在心里整理再说。", trait: "energy", reverse: true },
+  { id: "mbti-q5", text: "我常会从信息中联想到未来可能性。", trait: "information", reverse: false },
+  { id: "mbti-q6", text: "我更信任已经验证过的事实和经验。", trait: "information", reverse: true },
+  { id: "mbti-q7", text: "面对问题时，我会先看整体模式和潜在方向。", trait: "information", reverse: false },
+  { id: "mbti-q8", text: "我更关注眼前细节，而不是延伸性的想法。", trait: "information", reverse: true },
+  { id: "mbti-q9", text: "做决定时，我会先考虑对他人的影响。", trait: "decision", reverse: false },
+  { id: "mbti-q10", text: "我通常会先按逻辑标准判断，再考虑关系因素。", trait: "decision", reverse: true },
+  { id: "mbti-q11", text: "当方案合理但会伤害关系时，我会倾向调整方案。", trait: "decision", reverse: false },
+  { id: "mbti-q12", text: "即使他人不舒服，只要规则正确我也会坚持原判断。", trait: "decision", reverse: true },
+  { id: "mbti-q13", text: "我喜欢先保持选项开放，再逐步决定。", trait: "lifestyle", reverse: false },
+  { id: "mbti-q14", text: "我更喜欢提前排好计划并按计划推进。", trait: "lifestyle", reverse: true },
+  { id: "mbti-q15", text: "遇到变化时，我通常愿意临场调整。", trait: "lifestyle", reverse: false },
+  { id: "mbti-q16", text: "没有明确安排会让我不安，我会尽快把事情定下来。", trait: "lifestyle", reverse: true },
+];
+
+const mbtiExtraQuestions = [
+  { id: "mbti-q17", text: "参加讨论会时，我通常会越聊越有状态。", trait: "energy", reverse: false },
+  { id: "mbti-q18", text: "高频互动后，我通常需要安静时间来“充电”。", trait: "energy", reverse: true },
+  { id: "mbti-q19", text: "陌生社交场景里，我通常能较快进入互动。", trait: "energy", reverse: false },
+  { id: "mbti-q20", text: "在公开场合发言前，我通常需要更多心理准备。", trait: "energy", reverse: true },
+  { id: "mbti-q21", text: "我容易被“这个想法还能延展到哪里”吸引。", trait: "information", reverse: false },
+  { id: "mbti-q22", text: "我更愿意先确认事实细节，再讨论抽象可能性。", trait: "information", reverse: true },
+  { id: "mbti-q23", text: "我常通过类比和联想来理解新主题。", trait: "information", reverse: false },
+  { id: "mbti-q24", text: "我更习惯按照既有步骤和经验处理问题。", trait: "information", reverse: true },
+  { id: "mbti-q25", text: "当需要取舍时，我会优先看关系与价值是否被尊重。", trait: "decision", reverse: false },
+  { id: "mbti-q26", text: "我更看重结论是否客观一致，而不是是否让人舒服。", trait: "decision", reverse: true },
+  { id: "mbti-q27", text: "我会在决策中主动照顾他人的体验和感受。", trait: "decision", reverse: false },
+  { id: "mbti-q28", text: "如果原则清楚，我通常不会因关系压力改变判断。", trait: "decision", reverse: true },
+  { id: "mbti-q29", text: "我喜欢先探索不同路径，再决定最终方案。", trait: "lifestyle", reverse: false },
+  { id: "mbti-q30", text: "我通常会提前把步骤和时间点安排清楚。", trait: "lifestyle", reverse: true },
+  { id: "mbti-q31", text: "我偏好在执行中边做边调整，而不是一次定死。", trait: "lifestyle", reverse: false },
+  { id: "mbti-q32", text: "我希望任务尽早收敛，避免长期悬而未决。", trait: "lifestyle", reverse: true },
 ];
 
 function shuffle(items, random = Math.random) {
@@ -385,6 +463,63 @@ const assessments = {
       }
 
       return `你当前更常使用“${top.name}”风格，属于“${topBand.label}”；“${low.name}”相对少用，属于“${lowBand.label}”。这能帮助你识别自己在推进、表达、配合和审慎上的默认偏好。`;
+    },
+  },
+  mbti: {
+    id: "mbti",
+    name: "MBTI 偏好探索",
+    brandSubtitle: "MBTI 偏好探索",
+    introTitle: "MBTI 偏好探索，从一个本地档案开始",
+    introDescription:
+      "选择当前用户与评估方法后开始答题。系统会从题库随机抽题，帮助你观察在 E-I、S-N、T-F、J-P 四个维度上的当前偏好。",
+    introOverviewLabel: "MBTI 四维概览",
+    resultTitle: "你的 MBTI 偏好画像",
+    resultContext:
+      "MBTI 每个维度会随机抽取 4 道题，结果用于偏好探索，不代表能力高低，也不等同于正式 MBTI 认证结果。",
+    reportTitle: "MBTI 偏好探索报告",
+    reportScoresTitle: "MBTI 四维结果",
+    answerReviewTitle: "答案回看",
+    estimatedTime: "预计 4-6 分钟",
+    progressSummary: "每次会随机抽取一组题目，结果只在本地浏览器计算和保存。",
+    radarLabel: "MBTI 四维雷达图",
+    topLabel: "最明显偏好",
+    lowLabel: "相对次要偏好",
+    neutralPatternTitle: "MBTI 情境平衡型",
+    traitOrder: mbtiTraitOrder,
+    traits: mbtiTraits,
+    questions: mbtiDefaultQuestions,
+    questionPool: [...mbtiDefaultQuestions, ...mbtiExtraQuestions],
+    defaultQuestionIds: mbtiDefaultQuestions.map((question) => question.id),
+    questionsPerTrait: 4,
+    reverseQuestionsPerTrait: 2,
+    summaryPatterns: {
+      "energy:information": {
+        title: "外向直觉型倾向",
+        text: "你更容易在互动中获得能量，也倾向从趋势和可能性出发看问题。",
+      },
+      "information:lifestyle": {
+        title: "直觉探索型倾向",
+        text: "你偏好抽象联想与开放探索，通常会先扩展选项再逐步收敛。",
+      },
+      "decision:energy": {
+        title: "关系表达型倾向",
+        text: "你既重视他人体验，也更愿意通过互动表达和推动共识。",
+      },
+      "lifestyle:decision": {
+        title: "弹性共情型倾向",
+        text: "你偏好灵活调整，同时会把关系感受纳入决策权衡。",
+      },
+    },
+    buildSummaryText({ top, low, topBand, lowBand, pattern }) {
+      if (pattern) {
+        return `${pattern.text}当前最明显的是“${top.name}”，相对次要的是“${low.name}”。建议把它当作阶段性偏好，而不是固定类型标签。`;
+      }
+
+      if (topBand.id === "balanced" && lowBand.id === "balanced") {
+        return "你的 MBTI 四维结果整体接近中段，说明你会随场景灵活切换策略，当前没有非常强的单一偏好。";
+      }
+
+      return `你当前在“${top.name}”上表现更明显（${topBand.label}），在“${low.name}”上相对弱一些（${lowBand.label}）。这更适合用于自我观察与协作调整。`;
     },
   },
 };

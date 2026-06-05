@@ -12,6 +12,7 @@ import {
 
 const fiveDim = getAssessmentDefinition("five-dim");
 const disc = getAssessmentDefinition("disc");
+const mbti = getAssessmentDefinition("mbti");
 
 function answerAll(assessment, value) {
   return Object.fromEntries(assessment.questions.map((question) => [question.id, value]));
@@ -140,5 +141,41 @@ describe("scoring", () => {
     assert.equal(dominance.score, 100);
     assert.equal(dominance.confidence.id, "insufficient");
     assert.equal(influence.score, null);
+  });
+
+  it("supports MBTI completion and balanced scores", () => {
+    assert.deepEqual(getCompletion(mbti, {}), {
+      answeredCount: 0,
+      totalCount: 16,
+      percent: 0,
+      isComplete: false,
+    });
+
+    const scores = calculateScores(mbti, answerAll(mbti, 3));
+    assert.equal(scores.length, 4);
+    assert.ok(scores.every((score) => score.score === 50));
+  });
+
+  it("supports MBTI reverse scoring and summary selection", () => {
+    const answers = {
+      "mbti-q1": 5,
+      "mbti-q2": 1,
+      "mbti-q3": 5,
+      "mbti-q4": 1,
+      "mbti-q5": 1,
+      "mbti-q6": 5,
+      "mbti-q7": 1,
+      "mbti-q8": 5,
+    };
+    const scores = calculateScores(mbti, answers);
+    const energy = scores.find((score) => score.key === "energy");
+    const information = scores.find((score) => score.key === "information");
+    const summary = getSummary(mbti, scores);
+
+    assert.equal(energy.score, 100);
+    assert.equal(information.score, 0);
+    assert.equal(summary.top.key, "energy");
+    assert.equal(summary.low.key, "information");
+    assert.match(summary.text, /阶段性偏好|MBTI|偏好/);
   });
 });
